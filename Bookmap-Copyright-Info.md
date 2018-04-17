@@ -15,6 +15,8 @@ Suppose you want to customize the WebHelp Responsive main page by adding informa
       </bookowner>
     </bookrights>
 
+![images/bookmap-copyright-info.png](images/bookmap-copyright-info.png)
+
 The XSLT stylesheet that generates the main page is located in: `DITA-OT-DIR\plugins\com.oxygenxml.webhelp.responsive\xsl\mainFiles\createMainPage.xsl`. This XSLT stylesheet declares the `copy_template` mode that processes the main page template to expand its components. The main page template declares a component for the footer section that looks like this:
 
     <div class=" footer-container text-center ">
