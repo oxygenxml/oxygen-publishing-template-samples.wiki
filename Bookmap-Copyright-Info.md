@@ -23,41 +23,42 @@ The XSLT stylesheet that generates the main page is located in: `DITA-OT-DIR\plu
 
 The extension stylesheet will add a template that matches this component. It applies the default processing and adds the copyright information at the end.
 
-	<xsl:template match="*:div[contains(@class, 'footer-container')]" mode="copy_template">
-	  <!-- Apply the default processing -->
-	  <xsl:next-match/>
-		
-	  <!-- Add a div containing the copyright information -->
-	  <div class="copyright_info">        
-		  <xsl:choose>
-			  <!-- Adds the start-end years if they are defined -->
-			  <xsl:when test="exists($toc/*:topicmeta/*:bookrights/*:copyrfirst) and 
-								  exists($toc/*:topicmeta/*:bookrights/*:copyrlast)">
-				  <span class="copyright_years">
-					 &#xa9;<xsl:value-of select="$toc/*:topicmeta/*:bookrights/*:copyrfirst"/>
-						   -<xsl:value-of select="$toc/*:topicmeta/*:bookrights/*:copyrlast"/>
-				  </span>
-			  </xsl:when>
-				
-			  <!-- Adds only the first year if last is not defined. -->
-			  <xsl:when test="exists($toc/*:topicmeta/*:bookrights/*:copyrfirst)">
-				  <span class="copyright_years">
-					 &#xa9;<xsl:value-of select="$toc/*:topicmeta/*:bookrights/*:copyrfirst"/>
-				  </span>
-			  </xsl:when>
-		  </xsl:choose>
-						
-			
-		  <xsl:if test="exists($toc/*:topicmeta/*:bookrights/*:bookowner/*:organization)">
-			  <span class="organization">
-				  <xsl:text> </xsl:text><xsl:value-of 
-					   select="$toc/*:topicmeta/*:bookrights/*:bookowner/*:organization"/>
-				  <xsl:text>. All rights reserved.</xsl:text>
-			  </span>
-		  </xsl:if>
-	  </div>
-	</xsl:template>
-
+    <xsl:template match="*:div[contains(@class, 'footer-container')]" mode="copy_template">
+      <!-- Apply the default processing -->
+      <xsl:next-match/>
+  
+      <!-- Add a div containing the copyright information -->
+      <div class="copyright_info">
+        <xsl:choose>
+          <!-- Adds the start-end years if they are defined -->
+          <xsl:when
+            test="
+              exists($toc/*:topicmeta/*:bookrights/*:copyrfirst) and
+              exists($toc/*:topicmeta/*:bookrights/*:copyrlast)">
+            <span class="copyright_years"> &#xa9;<xsl:value-of
+                select="$toc/*:topicmeta/*:bookrights/*:copyrfirst"/> -<xsl:value-of
+                select="$toc/*:topicmeta/*:bookrights/*:copyrlast"/>
+            </span>
+          </xsl:when>
+  
+          <!-- Adds only the first year if last is not defined. -->
+          <xsl:when test="exists($toc/*:topicmeta/*:bookrights/*:copyrfirst)">
+            <span class="copyright_years"> &#xa9;<xsl:value-of
+                select="$toc/*:topicmeta/*:bookrights/*:copyrfirst"/>
+            </span>
+          </xsl:when>
+        </xsl:choose>
+  
+  
+        <xsl:if test="exists($toc/*:topicmeta/*:bookrights/*:bookowner/*:organization)">
+          <span class="organization">
+            <xsl:text> </xsl:text>
+            <xsl:value-of select="$toc/*:topicmeta/*:bookrights/*:bookowner/*:organization"/>
+            <xsl:text>. All rights reserved.</xsl:text>
+          </span>
+        </xsl:if>
+      </div>
+    </xsl:template>
 
 # Template Resources
 - **dita/it-book/** - Contains the DITA map sample that can be published using this template
