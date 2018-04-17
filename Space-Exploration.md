@@ -1,5 +1,7 @@
 ### This is the template used for the Oxygen WebHelp Publishing Template [presentation video](https://www.youtube.com/watch?v=Q0rZy1oyyUk).
 
+This Publishing Template customizes the WebHelp Responsive output by changing the font and color of several sections and by adding a background and a logo image.
+
 # Template Resources
 - **dita/space-exploration/** - Contains the DITA map sample that can be published using this template
 - **templates/space-exploration/** - The _Space Exploration_ Publishing Template package (read more about the [package contents](https://www.oxygenxml.com/doc/ug-editor/topics/whr_publishing_template_contents.html))
