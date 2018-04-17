@@ -1,4 +1,4 @@
-Available Publishing Templates:
+## Publishing Templates:
 * #### Getting started:
   * [Space Exploration](https://github.com/balasaalin/oxygen-publishing-template-samples/wiki/Space-Exploration)
 * #### Footer customizations:
