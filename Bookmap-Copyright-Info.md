@@ -2,7 +2,7 @@
 
 # Use case
 Suppose you want to customize the WebHelp Responsive main page by adding information about the legal rights associated with the book in the footer (for example, copyright dates and owner). This information is specified in the bookmap:
-
+```xml
     <bookrights>            
       <copyrfirst>
         <year>2002</year>
@@ -14,7 +14,7 @@ Suppose you want to customize the WebHelp Responsive main page by adding informa
         <organization>SyncRO Soft SRL</organization>                
       </bookowner>
     </bookrights>
-
+```
 ![images/bookmap-copyright-info.png](images/bookmap-copyright-info.png)
 
 The XSLT stylesheet that generates the main page is located in: `DITA-OT-DIR\plugins\com.oxygenxml.webhelp.responsive\xsl\mainFiles\createMainPage.xsl`. This XSLT stylesheet declares the `copy_template` mode that processes the main page template to expand its components. The main page template declares a component for the footer section that looks like this:
