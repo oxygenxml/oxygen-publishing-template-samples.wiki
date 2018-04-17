@@ -32,7 +32,7 @@ The extension stylesheet will add a template that matches this component. It app
   </xsl:if>
 </xsl:template>
 ```
-:information_source: *Note*: You can read the value of a WebHelp transformation parameter from your XSLT extension stylesheets by using the `getParameter(param.name)` function from the `http://www.oxygenxml.com/functions` namespace.
+:information_source: **Note**: You can read the value of a WebHelp transformation parameter from your XSLT extension stylesheets by using the `getParameter(param.name)` function from the `http://www.oxygenxml.com/functions` namespace.
 
 The Publishing Template descriptor file contributes the extension stylesheet on the available XSLT extension points and sets a default value for the `webhelp.footer.add.generation.time` parameter.
 
