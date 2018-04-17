@@ -1,4 +1,4 @@
-### Template containing XSLT extensions that add the generation date & time to the WebHelp Responsive footer.
+Template containing XSLT extensions that add the generation date & time to the WebHelp Responsive footer.
 
 # Use case
 A possible customization for the WebHelp Responsive pages is to add the generation time in the footer area. We will use a transformation parameter to control if this customization is active or not.
