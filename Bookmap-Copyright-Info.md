@@ -1,4 +1,4 @@
-### Template containing XSLT extensions that can transfer meta information specified in the DITA map to the WebHelp Responsive footer.
+Template containing XSLT extensions that can transfer meta information specified in the DITA map to the WebHelp Responsive footer.
 
 # Use case
 Suppose you want to customize the WebHelp Responsive pages by adding information about the legal rights associated with the book in the footer (for example, copyright dates and owner). 
