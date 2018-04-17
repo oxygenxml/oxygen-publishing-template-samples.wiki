@@ -1,7 +1,10 @@
 ### Template containing XSLT extensions that can transfer meta information specified in the DITA map to the WebHelp Responsive footer.
 
 # Use case
-Suppose you want to customize the WebHelp Responsive main page by adding information about the legal rights associated with the book in the footer (for example, copyright dates and owner). This information is specified in the bookmap:
+Suppose you want to customize the WebHelp Responsive pages by adding information about the legal rights associated with the book in the footer (for example, copyright dates and owner). 
+![images/bookmap-copyright-info.png](images/bookmap-copyright-info.png "Copyright information added in the WebHelp footer")
+
+For this template to achieve its purpose, the following information needs to be specified in the bookmap:
 ```xml
 <bookrights>            
   <copyrfirst>
@@ -15,9 +18,10 @@ Suppose you want to customize the WebHelp Responsive main page by adding informa
   </bookowner>
 </bookrights>
 ```
-![images/bookmap-copyright-info.png](images/bookmap-copyright-info.png)
+In order to modify the content of the footer section, first we need to identify the XSLT template that generates this compoent.
+We will use the XSLT stylesheet that generates the main page as a starting point. It is located in: `DITA-OT-DIR\plugins\com.oxygenxml.webhelp.responsive\xsl\mainFiles\createMainPage.xsl`. This XSLT stylesheet declares the `copy_template` mode that processes the main page template to expand its components. 
 
-The XSLT stylesheet that generates the main page is located in: `DITA-OT-DIR\plugins\com.oxygenxml.webhelp.responsive\xsl\mainFiles\createMainPage.xsl`. This XSLT stylesheet declares the `copy_template` mode that processes the main page template to expand its components. The main page template declares a component for the footer section that looks like this:
+The main page template declares a component for the footer section that looks like this:
 ```html
 <div class=" footer-container text-center ">
   <whc:include_html href="${webhelp.fragment.footer}"/>
@@ -61,6 +65,25 @@ The extension stylesheet will add a template that matches this component. It app
     </xsl:if>
   </div>
 </xsl:template>
+```
+
+The Publishing Template descriptor file contributes the extension stylesheet on the available XSLT extension points.
+
+```xml
+<publishing-template>
+    <name>Bookmap Copyright Info</name>
+    <!-- .... -->
+    <webhelp>
+        <!-- .... -->
+        <xslt>
+            <extension file="xslt/copyright-info.xsl" id="com.oxygenxml.webhelp.xsl.createMainPage"/>
+            <extension file="xslt/copyright-info.xsl" id="com.oxygenxml.webhelp.xsl.dita2webhelp"/>
+            <extension file="xslt/copyright-info.xsl" id="com.oxygenxml.webhelp.xsl.createSearchPage"/>
+            <extension file="xslt/copyright-info.xsl" id="com.oxygenxml.webhelp.xsl.createIndexTermsPage"/>
+        </xslt>
+        <!-- .... -->
+    </webhelp>
+</publishing-template>
 ```
 
 # Template Resources
