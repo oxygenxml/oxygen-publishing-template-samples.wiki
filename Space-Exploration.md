@@ -1,4 +1,4 @@
-### This is the template used for the Oxygen WebHelp Publishing Template [presentation video](https://www.youtube.com/watch?v=Q0rZy1oyyUk).
+This is the template used for the Oxygen WebHelp Publishing Template [presentation video](https://www.youtube.com/watch?v=Q0rZy1oyyUk).
 
 This Publishing Template customizes the WebHelp Responsive output by changing the font and color of several sections and by adding a background and a logo image.
 
