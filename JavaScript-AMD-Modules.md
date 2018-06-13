@@ -32,8 +32,9 @@ require(['js/template-main.js']);
 
 # Solution
 
-WebHelp comes with a feature that lets you specify an AMD JavaScript module in the Publishing Template descriptor. This module is automatically copied in the output directory and it is automatically loaded in the output HTML pages using a `require()` call. There is no need for you to alter the WebHelp's core JS libraries.
-This module may contain all your custom functionality or can be used to load other AMD JavaScript modules that are bundled in your custom Publishing Template. You can also load remote JavaScript modules taht are not stored in your template. 
+WebHelp comes with a feature that lets you specify an AMD JavaScript module in the Publishing Template descriptor.
+This module is automatically copied in the output directory and it is automatically loaded in the output HTML pages using a `require()` call. There is no need for you to alter the WebHelp's core JS libraries.
+This module may contain all your custom functionality or can be used to load other AMD JavaScript modules that are stored locally in your custom Publishing Template or on a remote web server.
 
 :notebook: **Note**: To enable JS module loading you should set the `webhelp.enable.template.js.module.loading` parameter to `yes` (the default value is `no`) in the Publsihing Template descriptor file or in the transformation scenario.
 
