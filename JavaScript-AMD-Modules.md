@@ -1,7 +1,7 @@
 Demonstrates how to include JavaScript AMD modules in a Publishing Template.
 
 # Use case
-Let's assume that you want to contribute in the output a JavaScript module that uses the Asynchronous Module Definition (AMD) format.
+Let's assume that you want to include in the WebHelp Responsive output a JavaScript module that uses the Asynchronous Module Definition (AMD) format.
 Unlike the traditional JavaScript resources that are loaded using `<script>` tags, these modules are loaded using the RequireJS library.
 For the traditional JavaScript libraries, the standard procedure to contribute your script to the output would be to use an HTML fragment file as descibed in the 
 [User Manual](https://www.oxygenxml.com/doc/versions/20.0/ug-webhelp-responsive/topics/wh-add-custom-html.html "User Manual"). 
