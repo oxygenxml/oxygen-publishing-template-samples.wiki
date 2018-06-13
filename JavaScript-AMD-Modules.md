@@ -47,34 +47,33 @@ define(['require'], function (require) {
 ```
 
 Besides the main JavaScript module, the template contains other 3 submodules:
-
 * **`red.js`** - changes the font color of the publication title
-```javascript
-define(["jquery"], function ($) {
-    $(document).ready(function () {
-        // Make the title red
-        $('.wh_publication_title a').attr('style', 'color:red');
+    ```javascript
+    define(["jquery"], function ($) {
+        $(document).ready(function () {
+            // Make the title red
+            $('.wh_publication_title a').attr('style', 'color:red');
+        });
     });
-});
-```
- * **`italic.js`** - changes the font style of your publication title 
-```javascript
-define(["jquery"], function ($) {
-    $(document).ready(function () {
-        // Make the title italic
-        $('.wh_publication_title a').wrapInner('<i></i>');
+    ```
+* **`italic.js`** - changes the font style of your publication title:
+    ```javascript
+    define(["jquery"], function ($) {
+        $(document).ready(function () {
+            // Make the title italic
+            $('.wh_publication_title a').wrapInner('<i></i>');
+        });
     });
-});
-```
- * **`tables.js`** - loads the 
+    ```
+* **`tables.js`** - loads the 
 [DataTables](https://datatables.net/ "DataTables")  JQuery plugin from a CDN.
-```javascript
-define(["jquery", "https://cdn.datatables.net/1.10.16/js/jquery.dataTables.min.js"], function ($) {
-    $(document).ready(function () {
-        $('.table').DataTable();
+    ```javascript
+    define(["jquery", "https://cdn.datatables.net/1.10.16/js/jquery.dataTables.min.js"], function ($) {
+        $(document).ready(function () {
+            $('.table').DataTable();
+        });
     });
-});
-```
+    ```
 
 The JavaScript modules are stored in the Publishing Template package as follows:
 ```	
@@ -87,22 +86,20 @@ The JavaScript modules are stored in the Publishing Template package as follows:
 ```		
 
 :notebook: **Notes**:
-
 * The main module should be referenced in the Publishing Template descriptor file specifying its path relative to the base directory of the template.
-```xml
-<js-amd-module file="js/template-main.js"/>
-```
- * The main JS module is copied automatically to the output directory, but the submodules are not. In order to instruct the Publishing Template engine to copy those modules to the output directory you shoud include in the Publishing Template descriptor file a `<fileset>` section.
-```xml
-<fileset>
-    <include name="js/*.js"/>
-</fileset>
-``` 
-
- * The main module can reference other modules bundled in the publishing template package as follows:
-		 ** relative to template directory - prefix their paths with the ID of the template direcory: `template-base-dir` (`template-base-dir/js/italic`)
-		 ** relative to the name of the current JS module - use `./` to prefix the paths of the referenced modules 
- * The `.js` extension should be ommitted because the RequireJS library will add it automatically.
+    ```xml
+    <js-amd-module file="js/template-main.js"/>
+    ```
+* The main JS module is copied automatically to the output directory, but the submodules are not. In order to instruct the Publishing Template engine to copy those modules to the output directory you shoud include in the Publishing Template descriptor file a `<fileset>` section.
+    ```xml
+    <fileset>
+        <include name="js/*.js"/>
+    </fileset>
+    ``` 
+* The main module can reference other modules bundled in the publishing template package as follows:
+    * relative to template directory - prefix their paths with the ID of the template direcory: **`template-base-dir`** (e.g: `template-base-dir/js/italic`)
+    * relative to the name of the current JS module - use **`./`** to prefix the paths of the referenced modules 
+    * The `.js` extension should be ommitted because the RequireJS library will add it automatically.
 
 # Template Resources
 - **dita/flowers/** - Contains the DITA map sample that can be published using this template
