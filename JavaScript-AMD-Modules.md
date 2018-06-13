@@ -100,7 +100,7 @@ The JavaScript modules are stored in the Publishing Template package as follows:
 * The main module can reference other modules bundled in the publishing template package as follows:
     * relative to template directory - prefix their paths with the ID of the template direcory: **`template-base-dir`** (e.g: `template-base-dir/js/italic`)
     * relative to the name of the current JS module - use **`./`** to prefix the paths of the referenced modules 
-    * The `.js` extension should be ommitted because the RequireJS library will add it automatically.
+    * The **`.js`** extension **should be ommitted** for local modules, because the RequireJS library will add it automatically.
 
 # Template Resources
 - **dita/flowers/** - Contains the DITA map sample that can be published using this template
