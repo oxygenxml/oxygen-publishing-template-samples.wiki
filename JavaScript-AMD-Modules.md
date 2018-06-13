@@ -21,13 +21,13 @@ For example, because many jQuery plugins are using the AMD format it will be dif
 
 Such a module should be loaded in one of the following ways:
 * **as a top-level script**, using the `data-main` attribute of the `<script>` element used to load the RequireJS library. Since WebHelp already loads its internal JS modules using RequireJS, a top level script is already specifed and you cannot specify another top level script in the same page. In conclusion this aproach can not be used to load your custom JS module, leaving you with with only the following option.
-```html
-<script data-main="js/template-main.js" src="js/require.js"></script>
-```
- * **as a dependency module**, using a "require" call from the top level (main) script or from one of its dependency modules. This means that you would to alter one of the WebHelp core JS libraries and inject a `require()` call to load your custom module:
-```javascript
-require(['js/template-main.js']);
-```
+    ```html
+    <script data-main="js/template-main.js" src="js/require.js"></script>
+    ```
+* **as a dependency module**, using a "require" call from the top level (main) script or from one of its dependency modules. This means that you would to alter one of the WebHelp core JS libraries and inject a `require()` call to load your custom module:
+    ```javascript
+    require(['js/template-main.js']);
+    ```
 :notebook: **Note**: Altering the WebHelp core libraries is not recommended because when you will upgrade the WebHelp plugin to a newer version those modifications will be lost.
 
 # Solution
