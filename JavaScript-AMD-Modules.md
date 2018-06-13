@@ -3,10 +3,9 @@ Demonstrates how to include JavaScript AMD modules in a Publishing Template.
 # Use case
 Let's assume that you want to contribute in the output a JavaScript module that uses the Asynchronous Module Definition (AMD) format.
 Unlike the traditional JavaScript resources that are loaded using `<script>` tags, these modules are loaded using the RequireJS library.
-The standard procedure to contribute your JavaScript library to the output would be to include the `<script>` element referencing your file in an HTML fragment file as descibed in the 
+For the traditional JavaScript libraries, the standard procedure to contribute your script to the output would be to use an HTML fragment file as descibed in the 
 [User Manual](https://www.oxygenxml.com/doc/versions/20.0/ug-webhelp-responsive/topics/wh-add-custom-html.html "User Manual"). 
 
-The main page template declares a component for the footer section that looks like this:
 ```html
 <html>
   <script type="text/javascript" src="${oxygen-webhelp-output-dir}/js/template-main.js"/>
@@ -15,11 +14,12 @@ The main page template declares a component for the footer section that looks li
 
 # Problem
 
-Although following the above procedure would result in having your JS file included in the final output HTML files, loading the JS code in the browser will throw an error. Since your JS module is using the 
-[AMD API](https://github.com/amdjs/amdjs-api/blob/master/AMD.md "AMD API") it cannot be loaded using a `<script>` element.
+Although following the above procedure would result in having your JS file included in the final output HTML files, loading the JS code in the browser will throw an error. 
+Since your JS module is using the 
+[AMD API](https://github.com/amdjs/amdjs-api/blob/master/AMD.md "AMD API"), it cannot be loaded using a `<script>` element.
 For example, because many jQuery plugins are using the AMD format it will be difficult for you to use those libraries in your custom WebHelp output.
 
-Such a module should be loaded in one of the following ways:
+Usually, a JavaScript AMD module should be loaded in one of the following ways:
 * **as a top-level script**, using the `data-main` attribute of the `<script>` element used to load the RequireJS library. Since WebHelp already loads its internal JS modules using RequireJS, a top level script is already specifed and you cannot specify another top level script in the same page. In conclusion this aproach can not be used to load your custom JS module, leaving you with with only the following option.
     ```html
     <script data-main="js/template-main.js" src="js/require.js"></script>
@@ -32,9 +32,9 @@ Such a module should be loaded in one of the following ways:
 
 # Solution
 
-WebHelp comes with a feature that lets you specify an AMD JavaScript module in the Publishing Template descriptor.
-This module is automatically copied in the output directory and it is automatically loaded in the output HTML pages using a `require()` call. There is no need for you to alter the WebHelp's core JS libraries.
-This module may contain all your custom functionality or can be used to load other AMD JavaScript modules that are stored locally in your custom Publishing Template or on a remote web server.
+Oxygen XML WebHelp comes with a feature that lets you specify a JavaScript AMD module in the Publishing Template descriptor.
+This module is automatically copied in the output directory and it is automatically loaded in the output HTML pages using a `require()` call. This way, you can include your scripts in the output without altering WebHelp's core JavaScript libraries.
+This module may contain all your custom functionality or can be used to load other AMD JavaScript modules. The additional sub-modules can be stored either locally in your custom Publishing Template or on a remote web server.
 
 :notebook: **Note**: To enable JS module loading you should set the `webhelp.enable.template.js.module.loading` parameter to `yes` (the default value is `no`) in the Publsihing Template descriptor file or in the transformation scenario.
 
