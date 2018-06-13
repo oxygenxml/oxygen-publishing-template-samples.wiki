@@ -40,8 +40,6 @@ This module may contain all your custom functionality or can be used to load oth
 # The JavaScript modules
 
 This template contains a main JavaScript module (`template-main.js`) that loads other modules stored in the template package or in a remote location on the internet.
-
-**`template-main.js`**
 ```javascript
 define(['require'], function (require) {
     require(['./red', './italic', './tables']);
