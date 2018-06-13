@@ -28,7 +28,7 @@ Such a module should be loaded in one of the following ways:
 ```javascript
 require(['js/template-main.js']);
 ```
-:notebook: **Note**: Altering the WebHelp core libraries is not recommended because when you will upgrade the WebHelp library to a newer version those modifications will be lost.
+:notebook: **Note**: Altering the WebHelp core libraries is not recommended because when you will upgrade the WebHelp plugin to a newer version those modifications will be lost.
 
 # Solution
 
@@ -37,39 +37,48 @@ This module may contain all your custom functionality or can be used to load oth
 
 :notebook: **Note**: To enable JS module loading you should set the `webhelp.enable.template.js.module.loading` parameter to `yes` (the default value is `no`) in the Publsihing Template descriptor file or in the transformation scenario.
 
-# Examples
+# The JavaScript modules
 
-## Single module example
-:notebook: **Note**: This example is not included in the current template.
-The template contains a single JavaScript module that is used to change font color of the publication title in each output page.
- * The JavaScript module, named `template-main.js`, would look like this:
+This template contains a main JavaScript module (`template-main.js`) that loads other modules stored in the template package or in a remote location on the internet.
+
+**`template-main.js`**
 ```javascript
-define(["jquery"], function ($) {
-	$(document).ready(function () {
-		// Make the title red
-		$('.wh_publication_title a').attr('style', 'color:red');
-	});
+define(['require'], function (require) {
+    require(['./red', './italic', './tables']);
 });
-```  
- * The module should be referenced in the Publishing Template descriptor file specifying its path relative to the base directory of the template:
-
-```xml
-<publishing-template>
-    ..................
-    <webhelp>
-        <resources>
-            ..........................
-            <js-amd-module file="js/template-main.js"/>
-			.......................
-        </resources>
-    </webhelp>
-</publishing-template>
 ```
 
-## Multi-module example
-This example describes the case when your main JavaScript module loads additional modules that are bundled in your current template or stored in a remote location on the internet.
-Let's assume that you have three modules, one that changes the font color of your publication title, one that changes the font style of your publication title and a third one that is used to load a third-party library stored on a CDN.
-The layout of the publishing template directory is as follows:
+Besides the main JavaScript module, the template contains other 3 submodules:
+
+* **`red.js`** - changes the font color of the publication title
+```javascript
+define(["jquery"], function ($) {
+    $(document).ready(function () {
+        // Make the title red
+        $('.wh_publication_title a').attr('style', 'color:red');
+    });
+});
+```
+ * **`italic.js`** - changes the font style of your publication title 
+```javascript
+define(["jquery"], function ($) {
+    $(document).ready(function () {
+        // Make the title italic
+        $('.wh_publication_title a').wrapInner('<i></i>');
+    });
+});
+```
+ * **`tables.js`** - loads the 
+[DataTables](https://datatables.net/ "DataTables")  JQuery plugin from a CDN.
+```javascript
+define(["jquery", "https://cdn.datatables.net/1.10.16/js/jquery.dataTables.min.js"], function ($) {
+    $(document).ready(function () {
+        $('.table').DataTable();
+    });
+});
+```
+
+The JavaScript modules are stored in the Publishing Template package as follows:
 ```	
 [template-dir]
     [js]
@@ -79,64 +88,23 @@ The layout of the publishing template directory is as follows:
         tables.js
 ```		
 
-* `template-main.js`
-```javascript
-define(['require'], function (require) {
-    require(['./red', './italic', './tables']);
-});
-```
-:notebook: **Note**: The main module can reference other modules bundled in the publishing template package as follows:
-		 * relative to template directory - prefix their paths with the ID of the template direcory: `template-base-dir` (`template-base-dir/js/italic`)
-		 * relative to the name of the current JS module - use `./` to prefix the paths of the referenced modules
-:notebook: **Note**: The `.js` extension should be ommitted because the RequireJS library will add it automatically.
+:notebook: **Notes**:
 
-* `italic.js`
-```javascript
-define(["jquery"], function ($) {
-    $(document).ready(function () {
-        // Make the title italic
-        $('.wh_publication_title a').wrapInner('<i></i>');
-    });
-});
-```
-
-* `red.js`
-```javascript
-define(["jquery"], function ($) {
-    $(document).ready(function () {
-        // Make the title red
-        $('.wh_publication_title a').attr('style', 'color:red');
-    });
-});
-```
-
-* `tables.js`
-```javascript
-define(["jquery", "https://cdn.datatables.net/1.10.16/js/jquery.dataTables.min.js"], function ($) {
-    $(document).ready(function () {
-        $('.table').DataTable();
-    });
-});
-```
-
-:notebook: **Note**: 
-The main JS module is copied automatically to the output directory, but the submodules are not. In order to instruct the publishing template engine to copy those modules to the output directory you shoud include in the Publishing Template descriptor file a `<fileset>` section as follows:
-
+* The main module should be referenced in the Publishing Template descriptor file specifying its path relative to the base directory of the template.
 ```xml
-<publishing-template>
-    .................................
-    <webhelp>
-        ...............................
-        <resources>
-            ...............................
-            <js-amd-module file="js/template-main.js"/>
-            <fileset>
-                <include name="js/*.js"/>
-            </fileset>
-        </resources>
-    </webhelp>
-</publishing-template>
+<js-amd-module file="js/template-main.js"/>
 ```
+ * The main JS module is copied automatically to the output directory, but the submodules are not. In order to instruct the Publishing Template engine to copy those modules to the output directory you shoud include in the Publishing Template descriptor file a `<fileset>` section.
+```xml
+<fileset>
+    <include name="js/*.js"/>
+</fileset>
+``` 
+
+ * The main module can reference other modules bundled in the publishing template package as follows:
+		 ** relative to template directory - prefix their paths with the ID of the template direcory: `template-base-dir` (`template-base-dir/js/italic`)
+		 ** relative to the name of the current JS module - use `./` to prefix the paths of the referenced modules 
+ * The `.js` extension should be ommitted because the RequireJS library will add it automatically.
 
 # Template Resources
 - **dita/flowers/** - Contains the DITA map sample that can be published using this template
