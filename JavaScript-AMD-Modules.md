@@ -20,15 +20,17 @@ Since your JS module is using the
 For example, because many jQuery plugins are using the AMD format it will be difficult for you to use those libraries in your custom WebHelp output.
 
 Usually, a JavaScript AMD module should be loaded in one of the following ways:
-* **as a top-level script**, using the `data-main` attribute of the `<script>` element used to load the RequireJS library. Since WebHelp already loads its internal JS modules using RequireJS, a top level script is already specifed and you cannot specify another top level script in the same page. In conclusion this aproach can not be used to load your custom JS module, leaving you with with only the following option.
+* **as a top-level script**, using the `data-main` attribute of the `<script>` element used to load the RequireJS library.
     ```html
     <script data-main="js/template-main.js" src="js/require.js"></script>
-    ```
-* **as a dependency module**, using a "require" call from the top level (main) script or from one of its dependency modules. This means that you would to alter one of the WebHelp core JS libraries and inject a `require()` call to load your custom module:
+    ``` 
+    Since WebHelp already loads its internal JS modules using RequireJS, a top level script is already specifed and you cannot specify another top level script in the same page. In conclusion, this aproach can not be used to load your custom JS module, leaving you with only the following option.
+
+* **as a dependency module**, using a `require()` call from the top level (main) script or from one of its dependency modules. This means that you would have to alter one of the WebHelp core JS libraries and inject a `require()` call to load your custom module:
     ```javascript
     require(['js/template-main.js']);
     ```
-:notebook: **Note**: Altering the WebHelp core libraries is not recommended because when you will upgrade the WebHelp plugin to a newer version those modifications will be lost.
+    :notebook: **Note**: Altering the WebHelp core libraries is not recommended because when you will upgrade the WebHelp plugin to a newer version those modifications will be lost.
 
 # Solution
 
@@ -36,19 +38,19 @@ Oxygen XML WebHelp comes with a feature that lets you specify a JavaScript AMD m
 This module is automatically copied in the output directory and it is automatically loaded in the output HTML pages using a `require()` call. This way, you can include your scripts in the output without altering WebHelp's core JavaScript libraries.
 This module may contain all your custom functionality or can be used to load other AMD JavaScript modules. The additional sub-modules can be stored either locally in your custom Publishing Template or on a remote web server.
 
-:notebook: **Note**: To enable JS module loading you should set the `webhelp.enable.template.js.module.loading` parameter to `yes` (the default value is `no`) in the Publsihing Template descriptor file or in the transformation scenario.
+:notebook: **Note**: To enable loading of a JS module you should set the `webhelp.enable.template.js.module.loading` parameter to `yes` (the default value is `no`) in the Publishing Template descriptor file or in the transformation scenario.
 
 # The JavaScript modules
 
-This template contains a main JavaScript module (`template-main.js`) that loads other modules stored in the template package or in a remote location on the internet.
+This template contains a main JavaScript module (`template-main.js`) that loads other modules stored in the template package or in a remote location on the Internet.
 ```javascript
 define(['require'], function (require) {
     require(['./red', './italic', './tables']);
 });
 ```
 
-Besides the main JavaScript module, the template contains other 3 submodules:
-* **`red.js`** - changes the font color of the publication title
+Besides the main JavaScript module, the template contains 3 other submodules:
+* **`red.js`** - changes the font color of the publication title.
     ```javascript
     define(["jquery"], function ($) {
         $(document).ready(function () {
@@ -57,7 +59,7 @@ Besides the main JavaScript module, the template contains other 3 submodules:
         });
     });
     ```
-* **`italic.js`** - changes the font style of your publication title:
+* **`italic.js`** - changes the font style of your publication title.
     ```javascript
     define(["jquery"], function ($) {
         $(document).ready(function () {
@@ -98,22 +100,22 @@ The JavaScript modules are stored in the Publishing Template package as follows:
     </fileset>
     ``` 
 * The main module can reference other modules bundled in the publishing template package as follows:
-    * relative to template directory - prefix their paths with the ID of the template direcory: **`template-base-dir`** (e.g: `template-base-dir/js/italic`)
-    * relative to the name of the current JS module - use **`./`** to prefix the paths of the referenced modules 
+    * relative to template directory - prefix their paths with the ID of the template directory: **`template-base-dir`** (e.g: `template-base-dir/js/italic`)
+    * relative to the name of the current JS module - use **`./`** to prefix the paths of the referenced modules. 
     * The **`.js`** extension **should be ommitted** for local modules, because the RequireJS library will add it automatically.
 
-# Template Resources
-- **dita/flowers/** - Contains the DITA map sample that can be published using this template
-- **templates/generation-time/** - The _JS Modules_ Publishing Template package (read more about the [package contents](https://www.oxygenxml.com/doc/ug-editor/topics/whr_publishing_template_contents.html))
+# Template resources
+- **dita/flowers/** - Contains the DITA map sample that can be published using this template.
+- **templates/generation-time/** - The _JS Modules_ Publishing Template package (read more about the [package contents here](https://www.oxygenxml.com/doc/ug-editor/topics/whr_publishing_template_contents.html)):
   - **js/** - Contains the JavaScript module files. 
-  - **js-modules.css** - The base CSS that defines the styles of the WebHelp output
+  - **js-modules.css** - The base CSS that defines the styles of the WebHelp output.
   - **js-modules.png** - Preview image.
-  - **js-modules.opt** - The Publishing Template descriptor file
+  - **js-modules.opt** - The Publishing Template descriptor file.
 
 # How to use this template
-1. Open the `dita/flowers/flowers.ditamap` DITA map in the *DITA Maps Manager* view
-1. Open the *Configure Transformation Scenario(s)* dialog
-1. Duplicate the *DITA Map WebHelp Responsive* built-in transformation scenario
-1. Select the *JS Modules* template 
-1. Click *OK* to save the scenario
+1. Open the `dita/flowers/flowers.ditamap` DITA map in the *DITA Maps Manager* view.
+1. Open the *Configure Transformation Scenario(s)* dialog.
+1. Duplicate the *DITA Map WebHelp Responsive* built-in transformation scenario.
+1. Select the *JS Modules* template.
+1. Click *OK* to save the scenario.
 1. Apply the transformation scenario to publish the DITA map to WebHelp Responsive format.
