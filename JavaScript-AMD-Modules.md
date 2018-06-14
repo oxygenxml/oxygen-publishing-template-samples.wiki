@@ -24,7 +24,7 @@ Usually, a JavaScript AMD module should be loaded in one of the following ways:
     ```html
     <script data-main="js/template-main.js" src="js/require.js"></script>
     ``` 
-    Since WebHelp already loads its internal JS modules using RequireJS, a top level script is already specifed and you cannot specify another top level script in the same page. In conclusion, this aproach can not be used to load your custom JS module, leaving you with only the following option.
+    Since WebHelp already loads its internal JS modules using RequireJS, a top level script is already specified and you cannot specify another top level script in the same page. In conclusion, this approach can not be used to load your custom JS module, leaving you with only the following option.
 
 * **as a dependency module**, using a `require()` call from the top level (main) script or from one of its dependency modules. This means that you would have to alter one of the WebHelp core JS libraries and inject a `require()` call to load your custom module:
     ```javascript
@@ -93,7 +93,7 @@ The JavaScript modules are stored in the Publishing Template package as follows:
     ```xml
     <js-amd-module file="js/template-main.js"/>
     ```
-* The main JS module is copied automatically to the output directory, but the submodules are not. In order to instruct the Publishing Template engine to copy those modules to the output directory you shoud include in the Publishing Template descriptor file a `<fileset>` section.
+* The main JS module is copied automatically to the output directory, but the submodules are not. In order to instruct the Publishing Template engine to copy those modules to the output directory you should include in the Publishing Template descriptor file a `<fileset>` section.
     ```xml
     <fileset>
         <include name="js/*.js"/>
@@ -102,7 +102,7 @@ The JavaScript modules are stored in the Publishing Template package as follows:
 * The main module can reference other modules bundled in the publishing template package as follows:
     * relative to template directory - prefix their paths with the ID of the template directory: **`template-base-dir`** (e.g: `template-base-dir/js/italic`)
     * relative to the name of the current JS module - use **`./`** to prefix the paths of the referenced modules. 
-    * The **`.js`** extension **should be ommitted** for local modules, because the RequireJS library will add it automatically.
+    * The **`.js`** extension **should be omitted** for local modules, because the RequireJS library will add it automatically.
 
 # Template resources
 - **dita/flowers/** - Contains the DITA map sample that can be published using this template.
