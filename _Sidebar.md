@@ -5,4 +5,4 @@
   * ###### [Generation Date & Time](https://github.com/balasaalin/oxygen-publishing-template-samples/wiki/Generation-Date-&-Time)
   * ###### [Bookmap Copyright Info](https://github.com/balasaalin/oxygen-publishing-template-samples/wiki/Bookmap-Copyright-Info)
 * ##### How-tos:
-  * ###### [JavaScript AMD Modules]https://github.com/oxygenxml/oxygen-publishing-template-samples/wiki/JavaScript-AMD-Modules)
+  * ###### [JavaScript AMD Modules](https://github.com/oxygenxml/oxygen-publishing-template-samples/wiki/JavaScript-AMD-Modules)
